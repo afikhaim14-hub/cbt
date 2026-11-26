@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>רותי חיי | מטפלת מוסמכת בשיטת CBT - טיפול קוגניטיבי התנהגותי</title>
+    <!-- ייבוא פונטים יפים בעברית מ-Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* הגדרות צבעים ומשתנים לעיצוב מרגיע ומקצועי */
+        :root {
+            --primary-color: #2c5e54;      /* ירוק מרווה עמוק - משרה רוגע וביטחון */
+            --primary-light: #4a8277;      /* ירוק מרווה בהיר */
+            --secondary-color: #e8f0ee;    /* רקע מנטה עדין מאוד */
+            --accent-color: #d98a5f;       /* טרקוטה/כתום חם עדין להנעה לפעולה */
+            --accent-hover: #c2744a;
+            --bg-cream: #faf9f6;           /* שמנת רכה ונעימה לעין */
+            --text-dark: #263238;          /* אפור פחם לקריאות נוחה */
+            --text-muted: #546e7a;         /* אפור רך לטקסט משני */
+            --white: #ffffff;
+            --shadow-soft: 0 10px 30px rgba(44, 94, 84, 0.08);
+            --shadow-hover: 0 15px 35px rgba(44, 94, 84, 0.15);
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Heebo', sans-serif;
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        /* תפריט ניווט עליון */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .logo-text span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: block;
+            margin-top: -4px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-nav {
+            background-color: var(--primary-color);
+            color: var(--white) !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            transition: background-color 0.3s, transform 0.2s !important;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        /* אזור פתיחה - Hero Section */
+        .hero {
+            padding: 150px 25px 90px;
+            background: linear-gradient(135deg, var(--secondary-color) 0%, var(--bg-cream) 100%);
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(44, 94, 84, 0.1);
+            color: var(--primary-color);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .hero h2 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 580px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 15px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 20px rgba(217, 138, 95, 0.3);
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--primary-color);
+            padding: 15px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: 2px solid var(--primary-color);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* איור ותמונה באזור הפתיחה */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-img-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+            border-radius: 30px 30px 120px 30px;
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            border: 8px solid var(--white);
+        }
+
+        .hero-img-wrapper img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: 25px;
+            right: -25px;
+            background: var(--white);
+            padding: 18px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 280px;
+        }
+
+        /* הגדרות כלליות למקטעים */
+        section {
+            padding: 90px 25px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+        }
+
+        /* מקטע אודות רותי חיי */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .about-content h3 {
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 18px;
+            color: var(--text-dark);
+        }
+
+        .credentials {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .credential-item {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 12px;
+            border-right: 4px solid var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            font-weight: 600;
+        }
+
+        /* מקטע הסבר מעמיק על שיטת CBT + איור אינטראקטיבי */
+        .cbt-deep-dive {
+            background-color: var(--white);
+            border-radius: 40px;
+            padding: 80px 40px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .cbt-triangle-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 70px;
+            background: var(--secondary-color);
+            padding: 45px;
+            border-radius: 24px;
+        }
+
+        .triangle-illustration {
+            text-align: center;
+        }
+
+        .triangle-illustration svg {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 15px rgba(44, 94, 84, 0.1));
+        }
+
+        .cbt-pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .pillar-card {
+            background: var(--bg-cream);
+            padding: 30px;
+            border-radius: var(--radius);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(44, 94, 84, 0.08);
+        }
+
+        .pillar-card:hover {
